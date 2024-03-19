@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Combo Practice Tool</title>
+  <link rel= "stylesheet" href= "styles.css">
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<header>
+
+</header>
+
+
+
+
+<body>
+  <ul id="shortcutList">
+    <li><span class="shortcut" id="up">Up: </span><span id="upKey">ArrowUp</span></li>
+    <li><span class="shortcut" id="down">Down: </span><span id="downKey">ArrowDown</span></li>
+    <li><span class="shortcut" id="left">Left: </span><span id="leftKey">ArrowLeft</span></li>
+    <li><span class="shortcut" id="right">Right: </span><span id="rightKey">ArrowRight</span></li>
+  </ul>
+
+  <div class="scoreBox" id="scoreBox">
+    Score: <span id="Score">0</span>
+  </div>
+  <div class="scoreBox" id="help">
+    Click below keys to modify keybind. 
+    For example click UP and press any key to modify<span id="help"></span>
+  </div>
+  
+  <div class="container" id="symbolContainer"></div>
+
+
+  <script>
+    const score = document.getElementById('Score')
+    const up = document.getElementById('up')
+    const down = document.getElementById('down')
+    const left = document.getElementById('left')
+    const right = document.getElementById('right')
+    const symbolContainer = document.getElementById('symbolContainer');
+    const shortcutList = document.getElementById('shortcutList')
+    var keys = [];
+    var scrollCheck = false
+    var TimePrevious = ""
+    var symbols2 = [];
+    var checkmark =[]
+    var tally = 0
+    
+    var buttonUpdater = "";
+
+    const keyMap = {
+      up: 'ArrowUp',
+      down: 'ArrowDown',
+      left: 'ArrowLeft',
+      right: 'ArrowRight'
+    };
+    
+    up.addEventListener('mousedown', function(event) {
+      document.getElementById("upKey").innerHTML = "PRESS KEY";
+      document.getElementById("symbolContainer").style.zIndex = "1";
+      });
+    down.addEventListener('mousedown', function(event) {
+      document.getElementById("downKey").innerHTML = "PRESS KEY";
+      document.getElementById("symbolContainer").style.zIndex = "1";
+    });
+    left.addEventListener('mousedown', function(event) {
+      document.getElementById("leftKey").innerHTML = "PRESS KEY";
+      document.getElementById("symbolContainer").style.zIndex = "1";
+    });
+    right.addEventListener('mousedown', function(event) {
+      document.getElementById("rightKey").innerHTML = "PRESS KEY";
+      document.getElementById("symbolContainer").style.zIndex = "1";
+    });
+
+    function displaySymbol() {
+      const symbols = ['⬆️', '⬇️', '⬅️', '➡️'];  
+      
+      
+      for (let i = 0; i <= 10; i++){
+        const randomIndex = Math.floor(Math.random() * symbols.length);
+        var symbol = symbols[randomIndex];
+        symbols2.push(symbol)
+        
+        checkmark.push(symbol)
+        symbolContainer.innerText = symbols2;
+        }
+      
+    
+     // $.ajax({
+     //   type: 'POST',
+     //   url: '/update_symbol',
+     //   data: { "symbol": symbolContainer.innerText},
+     //   success: function(response) {
+     //     console.log('Symbol updated successfully!');
+     //   },
+     //   error: function(error) {
+      //    console.error('Error updating symbol:', error);
+     //   }
+     // });
+
+    }
+
+    displaySymbol();
+
+    const keystroke = "";
+    //Listens for all Keyboard keys
+    document.addEventListener('keydown', function(event) {
+      const keystroke = event.code;
+      
+       if (document.getElementById("upKey").innerHTML === "PRESS KEY"){
+          document.getElementById("upKey").innerHTML = keystroke;
+          document.getElementById("symbolContainer").style.zIndex = "-1";
+          return
+        }
+        else if (document.getElementById("downKey").innerHTML === "PRESS KEY"){
+          document.getElementById("downKey").innerHTML = keystroke;
+          document.getElementById("symbolContainer").style.zIndex = "-1";
+          return
+        }
+        else if (document.getElementById("leftKey").innerHTML === "PRESS KEY"){
+          document.getElementById("leftKey").innerHTML = keystroke;
+          document.getElementById("symbolContainer").style.zIndex = "-1";
+          return
+        }
+        else if (document.getElementById("rightKey").innerHTML === "PRESS KEY"){
+          document.getElementById("rightKey").innerHTML = keystroke;
+          document.getElementById("symbolContainer").style.zIndex = "-1";
+          return
+        }
+       
+        if (document.getElementById("upKey").innerHTML === keystroke){
+          keys.push("⬆️")
+          //console.log(keys)
+          checkMatch()
+        }
+        else if (document.getElementById("downKey").innerHTML === keystroke){
+          keys.push("⬇️")
+          //console.log(keys)
+          checkMatch()
+        }
+        else if (document.getElementById("leftKey").innerHTML === keystroke){
+          keys.push("⬅️")
+          //console.log(keys)
+          checkMatch()
+        }
+        else if (document.getElementById("rightKey").innerHTML === keystroke){
+          keys.push("➡️")
+          //console.log(keys)
+          checkMatch()
+        }
+
+    });
+       
+    window.history.pushState(null, null, window.location.href);
+    window.onpopstate = function () {
+    window.history.go(1);
+    };
+
+    //Listens for all mouse click movements
+    
+    symbolContainer.addEventListener('mousedown', function(event) {
+      var keystroke=event.buttons
+      //console.log(keystroke)
+      if (document.getElementById("upKey").innerHTML === "PRESS KEY"){
+        document.getElementById("upKey").innerHTML = keystroke;
+        document.getElementById("symbolContainer").style.zIndex = "-1";
+        return
+      }
+      else if (document.getElementById("downKey").innerHTML === "PRESS KEY"){
+        document.getElementById("downKey").innerHTML = keystroke;
+        document.getElementById("symbolContainer").style.zIndex = "-1";
+        return
+      }
+      else if (document.getElementById("leftKey").innerHTML === "PRESS KEY"){
+        document.getElementById("leftKey").innerHTML = keystroke;
+        document.getElementById("symbolContainer").style.zIndex = "-1";
+        return
+      }
+      else if (document.getElementById("rightKey").innerHTML === "PRESS KEY"){
+        document.getElementById("rightKey").innerHTML = keystroke;
+        document.getElementById("symbolContainer").style.zIndex = "-1";
+        return
+      }
+      
+      
+      if (Number(document.getElementById("upKey").innerHTML) === keystroke){
+          keys.push("⬆️")
+          //console.log(keys)
+          checkMatch()
+        }
+        else if (Number(document.getElementById("downKey").innerHTML) === keystroke){
+          keys.push("⬇️")
+          //console.log(keys)
+          checkMatch()
+        }
+        else if (Number(document.getElementById("leftKey").innerHTML) === keystroke){
+          keys.push("⬅️")
+          //console.log(keys)
+          checkMatch()
+        }
+        else if (Number(document.getElementById("rightKey").innerHTML) === keystroke){
+          keys.push("➡️")
+          //console.log(keys)
+          checkMatch()
+        }
+
+    }
+    );
+    
+    //Listens for all mouse wheel inputs
+    document. addEventListener('wheel', function(event) {
+        
+      const delta = Math.sign(event.deltaY);
+      var scroll = ""
+      if (delta === -1){
+        scroll = "ScrollUp"
+        }
+      
+      else if (delta === 1){
+        scroll = "ScrollDown"
+        }
+      //console.info(scroll);
+      
+      if (document.getElementById("upKey").innerHTML === "PRESS KEY"){
+        document.getElementById("upKey").innerHTML = scroll;
+        document.getElementById("symbolContainer").style.zIndex = "-1";
+        return
+      }
+      else if (document.getElementById("downKey").innerHTML === "PRESS KEY"){
+        document.getElementById("downKey").innerHTML = scroll;
+        document.getElementById("symbolContainer").style.zIndex = "-1";
+        return
+      }
+      else if (document.getElementById("leftKey").innerHTML === "PRESS KEY"){
+        document.getElementById("leftKey").innerHTML = scroll;
+        document.getElementById("symbolContainer").style.zIndex = "-1";
+        return
+      }
+      else if (document.getElementById("rightKey").innerHTML === "PRESS KEY"){
+        document.getElementById("rightKey").innerHTML = scroll;
+        document.getElementById("symbolContainer").style.zIndex = "-1";
+        return
+      }
+
+      if (document.getElementById("upKey").innerHTML === scroll){
+          keys.push("⬆️")
+          //console.log(keys)
+          checkMatch()
+        }
+        else if (document.getElementById("downKey").innerHTML === scroll){
+          keys.push("⬇️")
+          //console.log(keys)
+          checkMatch()
+        }
+        else if (document.getElementById("leftKey").innerHTML === scroll){
+          keys.push("⬅️")
+          //console.log(keys)
+          checkMatch()
+        }
+        else if (document.getElementById("rightKey").innerHTML === scroll){
+          keys.push("➡️")
+          //console.log(keys)
+          checkMatch()
+        }
+        
+    });
+  
+
+
+  document. addEventListener('keydown', function(event) {
+    if (event. code === 'Space') {
+    event.preventDefault();
+    }
+    if (event. code === 'ArrowDown') {
+    event.preventDefault();
+    }
+    if (event. code === 'ArrowUp') {
+    event.preventDefault();
+    }
+    
+  });
+    
+  document.addEventListener('mousedown', function(event) {
+
+    if (event.code === 4) {
+    event.preventDefault();
+    }
+       
+    });
+    
+    document.addEventListener('contextmenu', event => event.preventDefault());
+    
+  
+
+
+    var i = 0
+    
+    function checkMatch(){
+    
+      for (x in symbols2){
+        if (symbols2[i]===keys[i]){
+          //console.log("symbols2", symbols2[i], "keys", keys[i], symbols2.length, keys.length, i)
+          //console.log("match")
+          checkmark[i]= "✅"
+          symbolContainer.innerText = checkmark
+
+          i = i + 1
+          const symbolslen= symbols2.length
+          const keylen = keys.length
+          
+          if (symbolslen === keylen){
+            symbols2 = []
+            checkmark = []
+            
+            tally = tally + 1
+            score.innerText = tally
+            displaySymbol()
+            i = 0
+            keys = []
+        }
+          return
+        }
+        else if (symbols2[i]!==keys[i]){
+          var o = 0
+          for (x in symbols2)
+          {
+            checkmark[o] = symbols2[o]
+            o = o + 1
+          }
+
+          keys = []
+          
+
+          symbolContainer.innerText = symbols2
+
+          i = 0
+          return
+      }
+    }
+  }
+
+
+
+  
+
+    
+  </script>
+</body>
+</html>
